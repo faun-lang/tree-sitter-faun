@@ -1,0 +1,6 @@
+.env
+.direnv/
+.claude/settings.local.json
+
+# What `nix build` links.
+/result
