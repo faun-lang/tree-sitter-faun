@@ -2,7 +2,7 @@
 Directives
 ========================================
 
-import std.host {Host, List.*, x: y}
+import faun.host {Host, List.*, x: y}
 export {f, Host.*}
 package {faun: "0.1", uses: {md5: "../md5"}}
 
