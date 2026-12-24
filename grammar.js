@@ -75,11 +75,11 @@ module.exports = grammar({
   name: 'faun',
 
   // A name's `!`: see `src/scanner.c`.
-  // `_splice_content` is empty: the scanner returns it after `${` only where
-  // no string, brace or comment stands before the next `}`.
+  // `_interpolation_content` is empty: the scanner returns it after `${` only
+  // where no string, brace or comment stands before the next `}`.
   externals: $ => [
     $.effect_identifier,
-    $._splice_content,
+    $._interpolation_content,
   ],
 
   extras: $ => [/\s/, $.comment],
@@ -170,9 +170,10 @@ module.exports = grammar({
       field('type', choice($._type, $.constraints)),
     ),
 
+    // The compiler refuses empty ones after parsing.
     type_parameters: $ => seq(
       CALL_PAREN,
-      commaSep1(alias($.identifier, $.type_variable)),
+      commaSep(alias($.identifier, $.type_variable)),
       ')',
     ),
 
@@ -187,8 +188,7 @@ module.exports = grammar({
     binding: $ => seq(
       field('pattern', $._expression),
       '=',
-      // Faun's parser reads a lambda only after a name in a block.
-      field('value', choice($._expression, $.constraints, $.lambda)),
+      field('value', $._expression),
     ),
 
     clause: $ => seq(
@@ -494,7 +494,7 @@ module.exports = grammar({
 
     rest: $ => seq('*', optional($._expression)),
 
-    // Strings: text, escapes, and `${…}` splices. A splice ends at its first
+    // Strings: text, escapes, and `${…}` interpolations. One ends at its first
     // `}` and holds no string, brace or comment, which the scanner checks.
 
     string: $ => seq(
@@ -514,7 +514,7 @@ module.exports = grammar({
 
     interpolation: $ => seq(
       token.immediate(prec(1, '${')),
-      $._splice_content,
+      $._interpolation_content,
       $._expression,
       '}',
     ),

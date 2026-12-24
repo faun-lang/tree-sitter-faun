@@ -79,7 +79,7 @@ f(x) if x = 1 then x
 
 
 ========================================
-A splice's width says its side
+An interpolation's width says its side
 :error
 ========================================
 
@@ -121,7 +121,7 @@ f(r) -> r is (
 
 
 ========================================
-A splice contains no string
+An interpolation contains no string
 :error
 ========================================
 
@@ -131,7 +131,7 @@ f(names) -> "${names.join(", ")}"
 
 
 ========================================
-A splice contains no brace
+An interpolation contains no brace
 :error
 ========================================
 
@@ -141,10 +141,36 @@ f(n) -> "${sum({first: n})}"
 
 
 ========================================
-A splice contains no comment
+An interpolation contains no comment
 :error
 ========================================
 
 f(n) -> "${n # the count}"
+
+---
+
+
+========================================
+A lambda is bound to no name
+:error
+========================================
+
+f(x) -> (
+  double = |n| n * 2
+  double(x)
+)
+
+---
+
+
+========================================
+Constraints are bound to no name
+:error
+========================================
+
+f(x) -> (
+  shown = where a.show : a -> Str
+  x
+)
 
 ---

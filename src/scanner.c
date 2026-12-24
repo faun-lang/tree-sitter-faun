@@ -1,11 +1,12 @@
 // What the compiler's lexer, `src/syntax/src/lex.rs`, reads by looking past a
-// token: whether a name's `!` is its own, and where a splice ends.
+// token: whether a name's `!` is its own, and where an interpolation ends.
 //
 // A name's trailing `!` makes it an effect's, unless it begins `!=`.
 //
-// A splice ends at its first `}`, and no `"`, `{` or comment stands before
-// it. `SPLICE_CONTENT` is an empty token returned after `${` only where that
-// holds, so a splice the compiler refuses is an error here too.
+// An interpolation ends at its first `}`, and no `"`, `{` or comment stands
+// before it. `INTERPOLATION_CONTENT` is an empty token returned after `${` only
+// where that holds, so an interpolation the compiler refuses is an error here
+// too.
 //
 // The scanner keeps no state.
 
@@ -13,7 +14,7 @@
 
 enum TokenType {
   EFFECT_IDENTIFIER,
-  SPLICE_CONTENT
+  INTERPOLATION_CONTENT
 };
 
 void *tree_sitter_faun_external_scanner_create(void) { return NULL; }
@@ -58,9 +59,9 @@ static bool scan_effect_identifier(TSLexer *lexer) {
   return true;
 }
 
-// Looks to the splice's `}` and consumes nothing. A `#` is a character's
-// only between two quotes.
-static bool scan_splice_content(TSLexer *lexer) {
+// Looks to the interpolation's `}` and consumes nothing. A `#` is a
+// character's only between two quotes.
+static bool scan_interpolation_content(TSLexer *lexer) {
   lexer->mark_end(lexer);
   int32_t before = 0;
   while (!lexer->eof(lexer) && lexer->lookahead != '}') {
@@ -74,7 +75,7 @@ static bool scan_splice_content(TSLexer *lexer) {
   if (lexer->eof(lexer)) {
     return false;
   }
-  lexer->result_symbol = SPLICE_CONTENT;
+  lexer->result_symbol = INTERPOLATION_CONTENT;
   return true;
 }
 
@@ -82,8 +83,8 @@ bool tree_sitter_faun_external_scanner_scan(void *payload, TSLexer *lexer,
                                             const bool *valid_symbols) {
   (void)payload;
   // While the parser recovers from an error it accepts every token.
-  if (valid_symbols[SPLICE_CONTENT] && !valid_symbols[EFFECT_IDENTIFIER]) {
-    return scan_splice_content(lexer);
+  if (valid_symbols[INTERPOLATION_CONTENT] && !valid_symbols[EFFECT_IDENTIFIER]) {
+    return scan_interpolation_content(lexer);
   }
   if (!valid_symbols[EFFECT_IDENTIFIER]) {
     return false;
