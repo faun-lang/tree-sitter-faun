@@ -633,3 +633,19 @@ f(c) -> {asm.macros: [], depth, *c}
         name: (identifier))
       (rest
         (identifier)))))
+
+========================================
+Parentheses without parameters
+========================================
+
+Pair() = (Nat, Nat)
+
+---
+
+(source_file
+  (type_alias
+    (type_identifier)
+    (type_parameters)
+    (tuple_type
+      (type_identifier)
+      (type_identifier))))

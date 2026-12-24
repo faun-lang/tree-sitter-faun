@@ -170,9 +170,10 @@ module.exports = grammar({
       field('type', choice($._type, $.constraints)),
     ),
 
+    // The compiler refuses empty ones after parsing.
     type_parameters: $ => seq(
       CALL_PAREN,
-      commaSep1(alias($.identifier, $.type_variable)),
+      commaSep(alias($.identifier, $.type_variable)),
       ')',
     ),
 
