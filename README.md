@@ -28,7 +28,7 @@ Another editor can build the parser from `src/`, but the queries use Helix's sco
 
 ## The grammar
 
-[`grammar.js`](grammar.js) ports the compiler's [`grammar.ebnf`](https://github.com/faun-lang/faun/blob/main/src/syntax/src/grammar.ebnf) rule for rule. What the compiler's lexer reads by looking past a token, [`src/scanner.c`](src/scanner.c) reads here: whether a name's `!` makes it an effect's, and that a splice contains no string, brace or comment. Lines stay flat, as in the EBNF, so a clause's body is the lines after it rather than a node under it.
+[`grammar.js`](grammar.js) ports the compiler's [`grammar.ebnf`](https://github.com/faun-lang/faun/blob/main/src/syntax/src/grammar.ebnf) rule for rule. What the compiler's lexer reads by looking past a token, [`src/scanner.c`](src/scanner.c) reads here: whether a name's `!` makes it an effect's, and that an interpolation contains no string, brace or comment. Lines stay flat, as in the EBNF, so a clause's body is the lines after it rather than a node under it.
 
 The grammar reads every program the compiler reads, and rejects most of what it rejects, but not all: an editor needs a tree, not a verdict. What the compiler rejects after parsing, such as a `_` left in an expression or a binding after a body's result, is read without complaint.
 

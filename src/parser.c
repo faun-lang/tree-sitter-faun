@@ -75,7 +75,7 @@ enum ts_symbol_identifiers {
   sym_char = 53,
   sym_comment = 54,
   sym_effect_identifier = 55,
-  sym__splice_content = 56,
+  sym__interpolation_content = 56,
   sym_source_file = 57,
   sym__line = 58,
   sym_package = 59,
@@ -228,7 +228,7 @@ static const char * const ts_symbol_names[] = {
   [sym_char] = "char",
   [sym_comment] = "comment",
   [sym_effect_identifier] = "effect_identifier",
-  [sym__splice_content] = "_splice_content",
+  [sym__interpolation_content] = "_interpolation_content",
   [sym_source_file] = "source_file",
   [sym__line] = "_line",
   [sym_package] = "package",
@@ -381,7 +381,7 @@ static const TSSymbol ts_symbol_map[] = {
   [sym_char] = sym_char,
   [sym_comment] = sym_comment,
   [sym_effect_identifier] = sym_effect_identifier,
-  [sym__splice_content] = sym__splice_content,
+  [sym__interpolation_content] = sym__interpolation_content,
   [sym_source_file] = sym_source_file,
   [sym__line] = sym__line,
   [sym_package] = sym_package,
@@ -702,7 +702,7 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = true,
     .named = true,
   },
-  [sym__splice_content] = {
+  [sym__interpolation_content] = {
     .visible = false,
     .named = true,
   },
@@ -3616,7 +3616,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_char] = ACTIONS(1),
     [sym_comment] = ACTIONS(3),
     [sym_effect_identifier] = ACTIONS(1),
-    [sym__splice_content] = ACTIONS(1),
+    [sym__interpolation_content] = ACTIONS(1),
   },
   [STATE(1)] = {
     [sym_source_file] = STATE(689),
@@ -22096,7 +22096,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(3), 1,
       sym_comment,
     ACTIONS(1596), 1,
-      sym__splice_content,
+      sym__interpolation_content,
   [23038] = 2,
     ACTIONS(3), 1,
       sym_comment,
@@ -23614,24 +23614,24 @@ static const TSParseActionEntry ts_parse_actions[] = {
 
 enum ts_external_scanner_symbol_identifiers {
   ts_external_token_effect_identifier = 0,
-  ts_external_token__splice_content = 1,
+  ts_external_token__interpolation_content = 1,
 };
 
 static const TSSymbol ts_external_scanner_symbol_map[EXTERNAL_TOKEN_COUNT] = {
   [ts_external_token_effect_identifier] = sym_effect_identifier,
-  [ts_external_token__splice_content] = sym__splice_content,
+  [ts_external_token__interpolation_content] = sym__interpolation_content,
 };
 
 static const bool ts_external_scanner_states[4][EXTERNAL_TOKEN_COUNT] = {
   [1] = {
     [ts_external_token_effect_identifier] = true,
-    [ts_external_token__splice_content] = true,
+    [ts_external_token__interpolation_content] = true,
   },
   [2] = {
     [ts_external_token_effect_identifier] = true,
   },
   [3] = {
-    [ts_external_token__splice_content] = true,
+    [ts_external_token__interpolation_content] = true,
   },
 };
 

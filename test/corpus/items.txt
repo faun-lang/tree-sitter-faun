@@ -487,7 +487,7 @@ expect 0x10 == 16 & 0b101 == 5 & 2.0e3 > 1.5 & 1e-4 < 2E10 & 'a' == 97 & '\n' ==
         (number)))))
 
 ========================================
-Strings and splices
+Strings and interpolations
 ========================================
 
 expect "a\t${x}$${y}" == "${f(x).a}"

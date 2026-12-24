@@ -2992,7 +2992,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_splice_content"
+          "name": "_interpolation_content"
         },
         {
           "type": "SYMBOL",
@@ -3069,7 +3069,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_splice_content"
+      "name": "_interpolation_content"
     }
   ],
   "inline": [],
