@@ -336,14 +336,6 @@
           {
             "type": "_expression",
             "named": true
-          },
-          {
-            "type": "constraints",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
           }
         ]
       }
