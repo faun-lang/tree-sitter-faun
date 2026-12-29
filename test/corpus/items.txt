@@ -635,6 +635,43 @@ f(c) -> {asm.macros: [], depth, *c}
         (identifier)))))
 
 ========================================
+A section as a field's value
+========================================
+
+f(m) -> {ticks: .add(1), request.body: .trim()?.size(), *m}
+
+---
+
+(source_file
+  (clause
+    (call_expression
+      (identifier)
+      (arguments
+        (identifier)))
+    (record
+      (field
+        (identifier)
+        (call_expression
+          (section_receiver
+            (identifier))
+          (arguments
+            (number))))
+      (field
+        (identifier)
+        (identifier)
+        (call_expression
+          (field_expression
+            (try_expression
+              (call_expression
+                (section_receiver
+                  (identifier))
+                (arguments)))
+            (identifier))
+          (arguments)))
+      (rest
+        (identifier)))))
+
+========================================
 Parentheses without parameters
 ========================================
 
