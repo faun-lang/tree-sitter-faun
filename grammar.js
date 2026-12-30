@@ -381,9 +381,10 @@ module.exports = grammar({
 
     // `.cost` beginning an argument, `.trim().size()`: a section, a lambda
     // of one parameter it does not write, a chain of members read from
-    // that parameter. The compiler refuses one anywhere else, an operator
-    // after one, and a tuple's position, `.0`, all read here so each
-    // refusal can say what to write.
+    // that parameter. One as a field's value, `{a: .add(1), *base}`, reads
+    // the field's old value. The compiler refuses one anywhere else, an
+    // operator after one, and a tuple's position, `.0`, all read here so
+    // each refusal can say what to write.
     section_receiver: $ => seq(
       '.',
       field('field', choice($.identifier, $.effect_identifier, $.type_identifier, $.number)),
